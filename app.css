@@ -77,6 +77,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 .lede { font-size: 1.2rem; max-width: 32rem; margin: 1.5rem 0 2rem; }
 .fine { color: var(--muted); font-size: .85rem; max-width: 30rem; margin-top: 2.5rem; }
+.fine + .fine { margin-top: .75rem; }
+.fine a, .foot a { color: var(--ink); }
+.foot { color: var(--muted); font-size: .85rem; padding: 0 clamp(1rem, 3vw, 2rem) 2rem; }
 
 .played { columns: 2 16rem; column-gap: 2rem; padding-left: 1.6rem; margin: 0 0 2rem; color: var(--muted); font-size: .9rem; }
 .played li { break-inside: avoid; margin-bottom: .2rem; }

@@ -538,6 +538,22 @@ const customSound = {
   },
 };
 
+// Recorded sounds (CC0, from Freesound: see sounds/CREDITS.md). Each is fetched and decoded
+// once, the first time it is wanted; if that fails, the synth of the same name plays instead.
+const SAMPLES = ["airhorn", "bell", "whistle", "clink", "beeps", "beer", "cheer", "gong"];
+const sampleBufs = new Map();
+function loadSample(kind) {
+  if (!SAMPLES.includes(kind)) return Promise.resolve(null);
+  if (!sampleBufs.has(kind)) {
+    const ctx = audioCtx();
+    sampleBufs.set(kind, fetch(`sounds/${kind}.mp3`)
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)))
+      .catch(() => { sampleBufs.delete(kind); return null; }));
+  }
+  return sampleBufs.get(kind);
+}
+
 // Each synth draws into `dst` from time `t` and returns its length in seconds.
 const SYNTHS = {
   airhorn(dst, t) {
@@ -657,7 +673,14 @@ async function playSound(kind = settings.sound) {
     src.buffer = buf; src.connect(out); src.start();
     len = Math.min(buf.duration, 4);
   } else {
-    len = SYNTHS[kind](out, ctx.currentTime + 0.02);
+    const buf = await loadSample(kind);
+    if (buf) {
+      const src = ctx.createBufferSource();
+      src.buffer = buf; src.connect(out); src.start();
+      len = Math.min(buf.duration, 4);
+    } else if (SYNTHS[kind]) {
+      len = SYNTHS[kind](out, ctx.currentTime + 0.02);
+    }
   }
   await sleep(len * 1000);
 }
@@ -1018,6 +1041,7 @@ function startGame() {
   });
   // Everything that makes sound is started inside this click, so phones allow it later.
   audioCtx();
+  loadSample(settings.sound);
   setupDecks(server.cors === true);
   if (mix.music) ramp(mix.music.gain, 1, 0);
   if (mix.level) ramp(mix.level.gain, settings.musicVol / 100, 0);

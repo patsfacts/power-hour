@@ -17,7 +17,7 @@ It's a spiritual successor to the old Mac app iPowerHour, which did the same wit
 - **Power Hour, Century Club or your own.** 60 songs, 100 songs, or any number you like.
 - **Any song length.** 30, 45, 60 (the default) or 90 seconds, or anything from 5 to 600.
 - **Where each song starts.** From the beginning, after skipping the intro (you choose how many seconds), or at a random point in the song.
-- **A sound to drink to.** Air horn, boxing bell, whistle, clinking glasses, beeps, a voice saying "Drink!", a sound file of your own, or nothing. The built-in sounds are generated in the browser, so there are no audio files to license. It can also announce the song number.
+- **A sound to drink to.** Air horn, boxing bell, whistle, clinking glasses, countdown beeps, a beer can opening, a cheering crowd, a gong, a voice saying "Drink!", a sound file of your own, or nothing. The built-in sounds are real recordings in the public domain (CC0). It can also announce the song number.
 - **Spoiler-free mode.** Hides the "Up next" song.
 - **MilkDrop visualizer.** [Butterchurn](https://github.com/jberg/butterchurn), a WebGL remake of Winamp's MilkDrop, with 100 classic looks. It can change look with every song. Turn it on or off whenever you like.
 - **Settings during the game.** The gear button changes the sound, volumes, announcements, where songs start, spoiler-free mode and the visualizer without stopping the clock.
@@ -85,6 +85,7 @@ To host it, put the files on any static host: GitHub Pages, Cloudflare Pages, Ne
 index.html   the screens: 21+ check, sign-in, setup, game, results
 app.css      styles
 app.js       Plex sign-in and API, game clock, playback, sounds, visualizer
+sounds/      the built-in sounds (CC0), with CREDITS.md
 vendor/      third-party libraries, unmodified, with their licences
 docs/        screenshots for this README
 ```
@@ -93,6 +94,7 @@ docs/        screenshots for this README
 
 - [Butterchurn](https://github.com/jberg/butterchurn) and [butterchurn-presets](https://www.npmjs.com/package/butterchurn-presets) by Jordan Berg, MIT. The presets are MilkDrop presets by their original authors. Thanks to Ryan Geiss for MilkDrop.
 - [hls.js](https://github.com/video-dev/hls.js), Apache-2.0.
+- The sounds are CC0 recordings from [Freesound](https://freesound.org) by zar.265, friendlyjoe, SpliceSound, esperri, pooky1, Dredile, NobodyYouKnowOf and nkuitse. See [sounds/CREDITS.md](sounds/CREDITS.md).
 - [Archivo](https://fonts.google.com/specimen/Archivo) by Omnibus-Type, SIL Open Font License, loaded from Google Fonts.
 - The screenshots use a made-up Plex library: the playlists, songs, bands and cover art are fake.
 
@@ -100,7 +102,7 @@ Power Hour isn't affiliated with or endorsed by Plex. Plex is a trademark of Ple
 
 ## Licence
 
-Power Hour is released under the [MIT Licence](LICENSE). The libraries in `vendor/` keep their own licences: MIT for Butterchurn and its presets, Apache-2.0 for hls.js.
+Power Hour is released under the [MIT Licence](LICENSE). The libraries in `vendor/` keep their own licences: MIT for Butterchurn and its presets, Apache-2.0 for hls.js. The sounds in `sounds/` are CC0.
 
 ## Drink responsibly
 
