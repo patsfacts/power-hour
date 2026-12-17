@@ -98,6 +98,10 @@ docs/        screenshots for this README
 
 Power Hour isn't affiliated with or endorsed by Plex. Plex is a trademark of Plex, Inc.
 
+## Licence
+
+Power Hour is released under the [MIT Licence](LICENSE). The libraries in `vendor/` keep their own licences: MIT for Butterchurn and its presets, Apache-2.0 for hls.js.
+
 ## Drink responsibly
 
 Nobody has to drink beer to play. Water, soda or a sip of something works fine. Know your limits, look after your friends, and never drive after drinking.
